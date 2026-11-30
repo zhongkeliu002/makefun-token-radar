@@ -1,15 +1,17 @@
-// A token-radar-01 entry (Node 22, standard library only).
+// Entry for token-radar-01 (Node 22, standard library only).
 //
-// The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>),
-// scores every board-eligible pre-token protocol with the radar-2 model in lib/model.ts,
-// writes the ranked board to /output/board.json, and copies this repository's dashboard/
-// and screenshots/ to /output. Last, it writes /output/dossier.json, the summary the judge
-// reads, with the vendored make.fun library.
+// The program reads the sealed snapshot at /input/snapshot.json (or from
+// --input <file|dir>), scores each board-eligible pre-token protocol with
+// the radar-2 model in lib/model.ts, writes the ranked board to
+// /output/board.json, and copies this repository's dashboard/ and
+// screenshots/ into /output. Finally it writes /output/dossier.json, the
+// summary the judge reads, using the vendored make.fun library.
 //
-// The dashboard is a static page, no framework and no network: dashboard/index.html,
-// dashboard/app.css and dashboard/app.js read /output/data.js, which this program writes
-// from the same board. Every run is deterministic: fixed sort orders, no clock, no randomness,
-// so the program's two runs write the same bytes.
+// The dashboard is a static page with no framework and no network:
+// dashboard/index.html, dashboard/app.css and dashboard/app.js read
+// /output/data.js, which this program writes from the same board. Every
+// run is deterministic — fixed sort orders, no clock, no randomness — so
+// the program's two runs write identical bytes.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
